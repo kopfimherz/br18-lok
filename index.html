@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Interaktives 3D-Modell der Sächsischen XVIII H (DR-Baureihe 18.0) zum Antippen und Erkunden – für Tablets optimiert.">
+  <title>Sächsische XVIII H · Interaktives 3D-Modell</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js",
+        "three/addons/": "./vendor/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="scene" role="img" aria-label="Interaktives 3D-Modell der Sächsischen XVIII H. Alle Bauteile sind zusätzlich über die Bauteile-Liste erreichbar."></div>
+
+  <header id="topbar">
+    <div id="title">
+      <strong>Sächsische XVIII H</strong>
+      <span>DR-Baureihe 18.0 · interaktives 3D-Modell</span>
+    </div>
+    <nav id="actions" aria-label="Werkzeuge">
+      <button id="btn-parts" class="action" type="button">Bauteile</button>
+      <button id="btn-labels" class="action" type="button" aria-pressed="false">Labels</button>
+      <button id="btn-xray" class="action" type="button" aria-pressed="false">X-Ray</button>
+      <button id="btn-explode" class="action" type="button" aria-pressed="false">Explosion</button>
+      <button id="btn-spec" class="action" type="button">Steckbrief</button>
+      <button id="btn-help" class="action" type="button">Hilfe</button>
+    </nav>
+  </header>
+
+  <div id="viewbar" role="group" aria-label="Kameraperspektiven">
+    <button data-view="3/4" type="button">3/4</button>
+    <button data-view="side" type="button">Seite</button>
+    <button data-view="front" type="button">Vorne</button>
+    <button data-view="top" type="button">Oben</button>
+    <button data-view="cab" type="button">Führerstand</button>
+    <button id="btn-reset" type="button">Zurücksetzen</button>
+  </div>
+
+  <div id="explodebar" hidden>
+    <label for="explode">Explosionsansicht</label>
+    <input type="range" id="explode" min="0" max="100" value="0" step="1">
+    <span id="explodeval">0 %</span>
+  </div>
+
+  <aside id="info" aria-live="polite" aria-label="Bauteil-Information">
+    <div id="info-grabber" aria-hidden="true"></div>
+    <button id="info-close" type="button" aria-label="Info schließen">✕</button>
+    <div id="info-cat" class="chip"></div>
+    <h2 id="info-name"></h2>
+    <div id="info-interior" class="badge" hidden>Im Inneren – im X-Ray- oder Explosionsmodus sichtbar</div>
+    <p id="info-desc"></p>
+    <ul id="info-facts"></ul>
+    <div id="info-actions">
+      <button id="info-focus" type="button">Fokus auf Bauteil</button>
+    </div>
+  </aside>
+
+  <div id="modal-parts" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="parts-title">
+    <div class="modal-card">
+      <header>
+        <h2 id="parts-title">Bauteile der XVIII H</h2>
+        <button class="modal-close" type="button" aria-label="Schließen">✕</button>
+      </header>
+      <div class="modal-body" id="parts-list"></div>
+    </div>
+  </div>
+
+  <div id="modal-spec" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="spec-title">
+    <div class="modal-card">
+      <header>
+        <h2 id="spec-title">Steckbrief</h2>
+        <button class="modal-close" type="button" aria-label="Schließen">✕</button>
+      </header>
+      <div class="modal-body" id="spec-body"></div>
+    </div>
+  </div>
+
+  <div id="modal-help" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-card">
+      <header>
+        <h2 id="help-title">Bedienung & Über dieses Modell</h2>
+        <button class="modal-close" type="button" aria-label="Schließen">✕</button>
+      </header>
+      <div class="modal-body">
+        <h3>Steuerung (Touch)</h3>
+        <ul>
+          <li><strong>Antippen</strong> eines Bauteils: Erklärung und Daten im Info-Fenster.</li>
+          <li><strong>Ein Finger wischen</strong>: Modell drehen.</li>
+          <li><strong>Zwei Finger</strong>: zoomen und verschieben.</li>
+          <li><strong>Bauteile</strong>: Liste aller Baugruppen – Antippen fokussiert die Kamera.</li>
+        </ul>
+        <h3>Modi</h3>
+        <ul>
+          <li><strong>X-Ray</strong>: Kessel, Führerhaus und Tender werden durchsichtig – das Innenleben (Feuerbüchse, Heizrohre, Überhitzer, Blasrohr, Innenzylinder, Wasserraum) wird sichtbar und antippbar.</li>
+          <li><strong>Explosion</strong>: Baugruppen fahren auseinander – mit dem Regler stufenlos.</li>
+          <li><strong>Labels</strong>: Beschriftungen ein-/ausblenden; Interior-Labels erscheinen im X-Ray-/Explosionsmodus.</li>
+          <li><strong>Steckbrief</strong>: alle technischen Daten der Baureihe.</li>
+        </ul>
+        <h3>Über das Modell</h3>
+        <p>Stilisierte Lern-Nachbildung der Sächsischen XVIII H (DR 18 001–18 010, gebaut 1917/18 von der Sächsischen Maschinenfabrik in Chemnitz) nach Literaturangaben. Kein maßstäblich exaktes Replikat. Datenquellen: Wikipedia „Sächsische XVIII H“, loco-info.com.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="loading">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>3D-Modell wird geladen …</p>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
